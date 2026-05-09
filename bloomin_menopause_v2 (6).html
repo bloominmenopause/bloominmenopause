@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloomin Menopause — Your Natural Menopause Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#3a6b4a;--green-l:#5a9b6a;--cream:#faf7f2;--warm:#f5ede0;--rose:#d4796a;--rose-l:#f0b8ad;--text:#2a2a2a;--muted:#6b6b6b;--border:#e8e0d5;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:16px}
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green);font-weight:600;text-decoration:none}
+.logo span{color:var(--rose)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:white!important;padding:.5rem 1.25rem;border-radius:50px}
+.hero{background:linear-gradient(135deg,#f0ebe0 0%,#e8f0e8 50%,#f5e8e0 100%);padding:5rem 2rem 4rem;text-align:center}
+.badge{display:inline-block;background:rgba(58,107,74,.1);color:var(--green);border:1px solid rgba(58,107,74,.2);padding:.35rem 1rem;border-radius:50px;font-size:.8rem;font-weight:500;margin-bottom:1.5rem}
+h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,6vw,4rem);font-weight:600;line-height:1.15;margin-bottom:1.25rem}
+h1 em{color:var(--green);font-style:italic}
+.hero p{max-width:600px;margin:0 auto 2.5rem;color:var(--muted);font-size:1.1rem}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn-primary{background:var(--green);color:white;padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;transition:background .2s,transform .1s;display:inline-block}
+.btn-primary:hover{background:var(--green-l);transform:translateY(-1px)}
+.btn-secondary{background:var(--white);color:var(--text);padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;border:1px solid var(--border);transition:border-color .2s,transform .1s;display:inline-block}
+.btn-secondary:hover{border-color:var(--green);transform:translateY(-1px)}
+.reassurance{display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.reassurance span::before{content:'✓ ';color:var(--green);font-weight:600}
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:.75rem}
+h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.75rem);font-weight:600;line-height:1.2;margin-bottom:1rem}
+.section-sub{color:var(--muted);font-size:1.05rem;max-width:580px;margin-bottom:3rem}
+#features{background:var(--white)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.feature-card{background:var(--cream);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:transform .2s,box-shadow .2s}
+.feature-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.feature-icon{font-size:1.75rem;margin-bottom:1rem;display:block}
+.feature-card h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;margin-bottom:.6rem}
+.feature-card p{color:var(--muted);font-size:.9rem;line-height:1.6}
+#ai-coach{background:var(--cream)}
+.ai-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:768px){.ai-layout{grid-template-columns:1fr;gap:2rem}nav ul{display:none}}
+.chat-demo{background:var(--white);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.06)}
+.chat-header{background:var(--green);color:white;padding:1rem 1.25rem;display:flex;align-items:center;gap:.75rem}
+.chat-avatar{width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.chat-header-text strong{display:block;font-size:.9rem}
+.chat-header-text span{font-size:.75rem;opacity:.8}
+.chat-msgs{padding:1.25rem;min-height:260px;max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:1rem}
+.msg{max-width:85%;padding:.75rem 1rem;border-radius:14px;font-size:.875rem;line-height:1.5;white-space:pre-wrap}
+.msg-user{background:var(--green);color:white;align-self:flex-end;border-bottom-right-radius:4px}
+.msg-coach{background:var(--warm);color:var(--text);align-self:flex-start;border-bottom-left-radius:4px}
+.msg-thinking{color:var(--muted);font-style:italic}
+.quick-qs{padding:0 1.25rem .75rem;display:flex;gap:.5rem;flex-wrap:wrap}
+.quick-q{background:none;border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;font-size:.75rem;cursor:pointer;color:var(--muted);font-family:inherit;transition:all .15s}
+.quick-q:hover{border-color:var(--green);color:var(--green)}
+.chat-input-row{border-top:1px solid var(--border);padding:.875rem 1rem;display:flex;gap:.5rem}
+.chat-input-row input{flex:1;border:1px solid var(--border);border-radius:50px;padding:.55rem 1rem;font-size:.875rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text)}
+.chat-input-row input:focus{border-color:var(--green)}
+.send-btn{background:var(--green);color:white;border:none;border-radius:50px;padding:.55rem 1.1rem;cursor:pointer;font-size:.85rem;font-family:inherit;font-weight:500;transition:background .2s}
+.send-btn:hover{background:var(--green-l)}
+.send-btn:disabled{opacity:.5;cursor:not-allowed}
+#herbs{background:var(--white)}
+.herbs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin-bottom:2.5rem}
+.herb-card{border:1px solid var(--border);border-radius:14px;padding:1.5rem;background:var(--cream)}
+.herb-icon{font-size:2rem;margin-bottom:.75rem;display:block}
+.herb-card h3{font-family:'Playfair Display',serif;font-size:1.05rem;font-weight:600;margin-bottom:.25rem}
+.herb-tag{font-size:.78rem;color:var(--green);font-weight:500;margin-bottom:.6rem;text-transform:uppercase;letter-spacing:.05em}
+.herb-card p{color:var(--muted);font-size:.875rem;line-height:1.6}
+#tracker{background:linear-gradient(135deg,#e8f0e8 0%,#f0ebe0 100%)}
+.tracker-tags{display:flex;gap:.6rem;flex-wrap:wrap;margin:2rem 0}
+.tracker-tag{background:var(--white);border:1px solid var(--border);border-radius:50px;padding:.5rem 1rem;font-size:.875rem;color:var(--text)}
+.tracker-tag.add{border-style:dashed;color:var(--muted)}
+.tracker-note{font-size:.9rem;color:var(--muted);margin-top:1.5rem;padding:1rem 1.25rem;background:var(--white);border-radius:10px;border-left:3px solid var(--green)}
+#testimonials{background:var(--cream)}
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.testi{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.5rem}
+.stars{color:#f5a623;font-size:.9rem;margin-bottom:.75rem}
+.testi blockquote{font-size:.9rem;line-height:1.6;margin-bottom:1rem;font-style:italic}
+.testi cite{font-size:.8rem;color:var(--muted);font-style:normal;font-weight:500}
+#pricing{background:var(--white);text-align:center}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;max-width:700px;margin:0 auto;text-align:left}
+.plan{border:1px solid var(--border);border-radius:20px;padding:2rem;background:var(--cream)}
+.plan.featured{border-color:var(--green);background:var(--white);position:relative}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:white;font-size:.75rem;padding:.25rem 1rem;border-radius:50px;white-space:nowrap;font-weight:500}
+.plan-name{font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;margin-bottom:.25rem}
+.plan-price{font-size:2rem;font-weight:600;color:var(--green);margin:.75rem 0;font-family:'Playfair Display',serif}
+.plan-price small{font-size:.9rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400}
+.plan ul{list-style:none;margin:1rem 0 1.5rem;display:flex;flex-direction:column;gap:.5rem}
+.plan ul li{font-size:.875rem;color:var(--muted);padding-left:1.4rem;position:relative}
+.plan ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:600}
+.plan .btn-primary,.plan .btn-secondary{display:block;text-align:center;width:100%}
+footer{background:var(--text);color:rgba(255,255,255,.7);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:white;display:block;margin-bottom:.5rem;text-decoration:none}
+.footer-logo span{color:var(--rose-l)}
+.footer-newsletter h4{color:white;font-size:.9rem;font-weight:500;margin-bottom:.5rem}
+.nl-form{display:flex;gap:.5rem}
+.nl-form input{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:white;padding:.55rem 1rem;border-radius:50px;font-size:.85rem;font-family:inherit;outline:none;width:220px}
+.nl-form input::placeholder{color:rgba(255,255,255,.4)}
+.nl-form button{background:var(--rose);color:white;border:none;border-radius:50px;padding:.55rem 1.1rem;font-size:.85rem;font-family:inherit;cursor:pointer;white-space:nowrap}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;margin-bottom:1rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:white}
+.legal{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.6;max-width:700px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo" style="display:flex;align-items:center;">
+    <svg height="52" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="height:52px;width:auto;">
+      <style>.nwm1{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:600;fill:#2a2a2a}.nwm2{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:600;fill:#3a6b4a}.nsub{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;fill:#9a9080;letter-spacing:.22em}</style>
+      <g transform="translate(340,95)">
+        <path d="M-6,50 Q0,55 6,50" stroke="#b89a6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <path d="M-7,54 Q0,59 7,54" stroke="#b89a6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <line x1="0" y1="48" x2="0" y2="-68" stroke="#4a6a3a" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="0" cy="-20" r="3.5" fill="none" stroke="#4a6a3a" stroke-width="1.5"/><circle cx="0" cy="-32" r="3.5" fill="none" stroke="#4a6a3a" stroke-width="1.5"/><circle cx="0" cy="-44" r="3.5" fill="none" stroke="#4a6a3a" stroke-width="1.5"/><circle cx="0" cy="-56" r="3" fill="none" stroke="#4a6a3a" stroke-width="1.5"/><circle cx="0" cy="-66" r="2.5" fill="none" stroke="#4a6a3a" stroke-width="1.5"/>
+        <circle cx="0" cy="-20" r="1.5" fill="#4a6a3a"/><circle cx="0" cy="-32" r="1.5" fill="#4a6a3a"/><circle cx="0" cy="-44" r="1.5" fill="#4a6a3a"/><circle cx="0" cy="-56" r="1.2" fill="#4a6a3a"/><circle cx="0" cy="-66" r="1" fill="#4a6a3a"/>
+        <path d="M0,10 C-14,4 -20,-4 -16,-12 C-12,-20 0,-16 0,10" fill="#5a8a52" opacity="0.75"/>
+        <path d="M0,10 C14,4 20,-4 16,-12 C12,-20 0,-16 0,10" fill="#3a6a42" opacity="0.65"/>
+        <path d="M-2,46 C-16,36 -30,20 -38,4" stroke="#4a6a3a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <ellipse cx="-14" cy="34" rx="10" ry="5" fill="#7a9a72" transform="rotate(-40,-14,34)"/>
+        <ellipse cx="-24" cy="20" rx="10" ry="5" fill="#7a9a72" transform="rotate(-50,-24,20)"/>
+        <ellipse cx="-34" cy="8" rx="9" ry="4.5" fill="#7a9a72" transform="rotate(-55,-34,8)"/>
+        <circle cx="-38" cy="4" r="4" fill="none" stroke="#8a6aaa" stroke-width="1.5"/><circle cx="-38" cy="4" r="1.8" fill="#8a6aaa"/>
+        <circle cx="-44" cy="-2" r="3.5" fill="none" stroke="#8a6aaa" stroke-width="1.5"/><circle cx="-44" cy="-2" r="1.5" fill="#8a6aaa"/>
+        <circle cx="-32" cy="-2" r="3.5" fill="none" stroke="#8a6aaa" stroke-width="1.5"/><circle cx="-32" cy="-2" r="1.5" fill="#8a6aaa"/>
+        <path d="M2,46 C16,36 30,20 38,4" stroke="#4a6a3a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <g transform="translate(16,32) rotate(40)"><path d="M0,0 C-4,-8 -10,-8 -8,-2 C-6,2 0,0 0,0" fill="#5a8a52"/><path d="M0,0 C4,-8 10,-8 8,-2 C6,2 0,0 0,0" fill="#5a8a52"/><path d="M0,0 C-2,-10 2,-10 0,0" fill="#3a6a42"/></g>
+        <g transform="translate(28,18) rotate(45)"><path d="M0,0 C-4,-8 -10,-8 -8,-2 C-6,2 0,0 0,0" fill="#5a8a52"/><path d="M0,0 C4,-8 10,-8 8,-2 C6,2 0,0 0,0" fill="#5a8a52"/><path d="M0,0 C-2,-10 2,-10 0,0" fill="#3a6a42"/></g>
+        <circle cx="38" cy="4" r="10" fill="#d4796a" opacity="0.15"/><circle cx="38" cy="4" r="10" fill="none" stroke="#d4796a" stroke-width="1.5"/>
+        <line x1="38" y1="-6" x2="38" y2="14" stroke="#d4796a" stroke-width="1" opacity="0.5"/><line x1="28" y1="4" x2="48" y2="4" stroke="#d4796a" stroke-width="1" opacity="0.5"/><line x1="31" y1="-3" x2="45" y2="11" stroke="#d4796a" stroke-width="1" opacity="0.5"/><line x1="31" y1="11" x2="45" y2="-3" stroke="#d4796a" stroke-width="1" opacity="0.5"/>
+        <circle cx="38" cy="4" r="4" fill="#d4796a" opacity="0.8"/>
+        <path d="M-4,46 C-22,36 -44,22 -54,6" stroke="#4a6a3a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="-30" cy="28" rx="8" ry="4" fill="#5a8a52" opacity="0.65" transform="rotate(-35,-30,28)"/>
+        <ellipse cx="-44" cy="14" rx="7" ry="3.5" fill="#5a8a52" opacity="0.6" transform="rotate(-40,-44,14)"/>
+        <circle cx="-52" cy="6" r="4.5" fill="#e09040"/><circle cx="-58" cy="1" r="4" fill="#c87830"/><circle cx="-46" cy="0" r="3.5" fill="#e09040"/>
+        <path d="M4,46 C22,36 44,22 54,6" stroke="#4a6a3a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="30" cy="28" rx="8" ry="4" fill="#5a8a52" opacity="0.65" transform="rotate(35,30,28)"/>
+        <ellipse cx="44" cy="14" rx="7" ry="3.5" fill="#5a8a52" opacity="0.6" transform="rotate(40,44,14)"/>
+        <path d="M54,6 C50,-4 56,-10 54,6" fill="#e8c840"/><path d="M54,6 C64,2 70,8 54,6" fill="#e8c840"/><path d="M54,6 C58,16 52,22 54,6" fill="#d4b030"/><path d="M54,6 C44,10 38,4 54,6" fill="#d4b030"/>
+        <circle cx="54" cy="6" r="4" fill="#f0d840"/><circle cx="54" cy="6" r="2" fill="#c49020"/>
+      </g>
+      <line x1="190" y1="192" x2="490" y2="192" stroke="#ddd5c8" stroke-width="0.6"/>
+      <text x="340" y="234" text-anchor="middle" class="nwm1">Bloomin <tspan class="nwm2">Menopause</tspan></text>
+      <text x="340" y="256" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="13" font-style="italic" fill="#d4796a" letter-spacing="0.05em">your natural menopause companion</text>
+      <text x="340" y="278" text-anchor="middle" class="nsub">NATURAL · HERBAL · SUPPORTED</text>
+    </svg>
+  </a>
+  <ul>
+    <li><a href="herb-library.html">Herbs</a></li>
+    <li><a href="diet-lifestyle.html">Diet &amp; Lifestyle</a></li>
+    <li><a href="#tracker">Tracker</a></li>
+    <li><a href="#ai-coach">AI Coach</a></li>
+    <li><a href="#pricing" class="nav-cta">Join free</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="badge">&#127800; Your natural menopause companion</div>
+  <h1>Thrive through menopause, <em>naturally.</em></h1>
+  <p>You're not just surviving the change — you're bloomin' well getting through it. Track your symptoms, discover the power of herbs, and get personalised AI support tailored just for you. No jargon. No pressure. Just real, natural help.</p>
+  <div class="hero-btns">
+    <a href="#pricing" class="btn-primary">Start for free</a>
+    <a href="#ai-coach" class="btn-secondary">See how it works</a>
+  </div>
+  <div class="reassurance">
+    <span>No HRT required</span>
+    <span>100% natural focus</span>
+    <span>Free to join</span>
+    <span>Made for British women</span>
+  </div>
+</section>
+
+<section id="features">
+  <div class="container">
+    <div class="section-label">Everything you need</div>
+    <h2>All in one place</h2>
+    <p class="section-sub">From herb guides to daily journaling — your all-in-one natural menopause toolkit.</p>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">&#129302;</span><h3>AI menopause coach</h3><p>Ask anything and get answers that make sense for you. Available at 3am when the night sweats hit.</p></div>
+      <div class="feature-card" style="cursor:pointer;" onclick="window.location='herb-library.html'"><span class="feature-icon">&#127807;</span><h3>Herb library</h3><p>Browse over 50 herbs and natural remedies with clear guidance on dosage and safety alongside medication.</p><div style="margin-top:.75rem;font-size:.8rem;color:var(--green);font-weight:500;">Browse the library &#8594;</div></div>
+      <div class="feature-card"><span class="feature-icon">&#128202;</span><h3>Symptom tracker</h3><p>Log hot flushes, mood, sleep, brain fog and more. Spot patterns and share reports with your GP.</p></div>
+      <div class="feature-card"><span class="feature-icon">&#128211;</span><h3>Daily journal</h3><p>A guided private space with prompts designed specifically for the menopause journey.</p></div>
+      <div class="feature-card" style="cursor:pointer;" onclick="window.location='diet-lifestyle.html'"><span class="feature-icon">&#129361;</span><h3>Diet &amp; lifestyle</h3><p>Foods that balance hormones, ones that make symptoms worse, and exercise plans for this stage of life.</p><div style="margin-top:.75rem;font-size:.8rem;color:var(--green);font-weight:500;">Read the guide &#8594;</div></div>
+      <div class="feature-card"><span class="feature-icon">&#128172;</span><h3>Community</h3><p>Thousands of women sharing what works, with zero judgement. You're not doing this alone.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ai-coach" style="background:linear-gradient(135deg,#e8f0e8 0%,#f5ede0 100%);">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;max-width:1000px;margin:0 auto;">
+      <div>
+        <div class="section-label">Coming soon</div>
+        <h2>Your AI menopause coach</h2>
+        <p style="color:var(--muted);margin-bottom:1.25rem;">Imagine having a knowledgeable friend available at 3am when the night sweats hit — one who knows your symptoms, spots your triggers, and gives natural advice tailored to you. Not a generic checklist. Just real, personalised support.</p>
+        <p style="color:var(--muted);margin-bottom:2rem;">Our AI coach is in development. Join the waitlist and you'll be the first to know when it launches — plus get early access and a special founding member discount.</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem;">
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);font-weight:600;">✓</span> Personalised herb recommendations</div>
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);font-weight:600;">✓</span> Reads your symptom patterns</div>
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);font-weight:600;">✓</span> Available any time of day or night</div>
+          <div style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;color:var(--muted);"><span style="color:var(--green);font-weight:600;">✓</span> Never makes you feel like a patient</div>
+        </div>
+      </div>
+      <div>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:2rem;box-shadow:0 4px 20px rgba(0,0,0,.06);">
+          <div style="text-align:center;margin-bottom:1.5rem;">
+            <div style="font-size:2.5rem;margin-bottom:.75rem;">&#127800;</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:600;margin-bottom:.4rem;">Join the waitlist</div>
+            <div style="font-size:.875rem;color:var(--muted);">Be first in line when the AI coach launches</div>
+          </div>
+          <div id="waitlist-form">
+            <input type="text" id="waitlist-name" placeholder="Your first name" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+            <input type="email" id="waitlist-email" placeholder="Your email address" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+            <button onclick="joinWaitlist()" style="width:100%;background:var(--green);color:white;border:none;border-radius:50px;padding:.8rem 2rem;font-size:.95rem;font-family:inherit;font-weight:500;cursor:pointer;transition:background .2s;">Count me in &#8594;</button>
+            <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.75rem;">No spam. Just one email when we launch.</p>
+          </div>
+          <div id="waitlist-thanks" style="display:none;text-align:center;padding:1rem 0;">
+            <div style="font-size:2rem;margin-bottom:.5rem;">&#127807;</div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:600;color:var(--green);margin-bottom:.5rem;">You're on the list!</div>
+            <div style="font-size:.875rem;color:var(--muted);">We'll be in touch as soon as the AI coach is ready. Thank you for your support!</div>
+          </div>
+        </div>
+        <p style="text-align:center;font-size:.78rem;color:var(--muted);margin-top:1rem;">&#128101; <span id="waitlist-count">47 women</span> already on the waitlist</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+function joinWaitlist() {
+  const name = document.getElementById('waitlist-name').value.trim();
+  const email = document.getElementById('waitlist-email').value.trim();
+  if (!name) { alert('Please enter your first name.'); return; }
+  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
+  const entries = JSON.parse(localStorage.getItem('bm_waitlist') || '[]');
+  if (!entries.find(e => e.email === email)) {
+    entries.push({ name, email, date: new Date().toISOString() });
+    localStorage.setItem('bm_waitlist', JSON.stringify(entries));
+  }
+  const count = 47 + entries.length;
+  document.getElementById('waitlist-count').textContent = count + ' women';
+  document.getElementById('waitlist-form').style.display = 'none';
+  document.getElementById('waitlist-thanks').style.display = 'block';
+}
+</script>
+
+<section id="herbs">
+  <div class="container">
+    <div class="section-label">Nature's pharmacy</div>
+    <h2>Powerful herbs for menopause</h2>
+    <p class="section-sub">Herbs have supported women through menopause for centuries. Here are some of the most effective ones.</p>
+    <div class="herbs-grid">
+      <div class="herb-card"><span class="herb-icon">&#11044;</span><h3>Black Cohosh</h3><div class="herb-tag">The go-to herb for hot flushes</div><p>One of the most well-researched herbs for menopause. Shown to reduce the frequency and severity of hot flushes and night sweats when taken consistently.</p></div>
+      <div class="herb-card"><span class="herb-icon">&#127802;</span><h3>Red Clover</h3><div class="herb-tag">Natural hormonal balance</div><p>Rich in phytoestrogens — plant compounds that gently mimic oestrogen — helping ease symptoms linked to falling hormone levels including mood swings.</p></div>
+      <div class="herb-card"><span class="herb-icon">&#127793;</span><h3>Sage</h3><div class="herb-tag">Nature's answer to sweating</div><p>A long tradition of use for excessive sweating and hot flushes. A daily cup of sage tea can make a noticeable difference within just a few weeks.</p></div>
+      <div class="herb-card"><span class="herb-icon">&#127807;</span><h3>Ashwagandha</h3><div class="herb-tag">Calm your stress, improve your sleep</div><p>An adaptogen that helps your body handle stress more effectively, leading to better sleep, steadier mood, and more energy through the day.</p></div>
+      <div class="herb-card"><span class="herb-icon">&#129388;</span><h3>Maca Root</h3><div class="herb-tag">Energy, mood and libido support</div><p>A powerhouse root many women find helps with fatigue, low mood, and reduced libido during menopause. Helps the body regulate its own hormonal balance.</p></div>
+      <div class="herb-card"><span class="herb-icon">&#127804;</span><h3>Evening Primrose Oil</h3><div class="herb-tag">For skin, mood and hot flushes</div><p>Rich in GLA, popular for tackling dry skin, mood fluctuations, and hot flushes. Gentle enough to take daily and pairs well with other natural remedies.</p></div>
+    </div>
+    <div style="text-align:center;margin-top:1rem;">
+      <p style="color:var(--muted);margin-bottom:1rem;">Want to know which herbs are right for <em>your</em> symptoms?</p>
+      <a href="#ai-coach" class="btn-primary">Ask the AI coach &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<section id="tracker">
+  <div class="container">
+    <div class="section-label">Know your body</div>
+    <h2>Finally understand what's going on</h2>
+    <p class="section-sub">Tap each symptom to rate how it felt today, then save your entry. Your history is stored on your device so you can spot patterns over time.</p>
+
+    <div id="tracker-app">
+
+      <!-- Today's log -->
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.75rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;">
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;">Today's log</div>
+            <div style="font-size:.8rem;color:var(--muted);" id="tracker-date"></div>
+          </div>
+          <button onclick="saveEntry()" style="background:var(--green);color:white;border:none;border-radius:50px;padding:.55rem 1.4rem;font-size:.875rem;font-family:inherit;font-weight:500;cursor:pointer;">Save today's entry</button>
+        </div>
+
+        <div id="symptom-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;"></div>
+
+        <div style="margin-top:1.25rem;">
+          <div style="font-size:.85rem;color:var(--muted);margin-bottom:.5rem;">Notes for today (optional)</div>
+          <textarea id="tracker-notes" placeholder="How are you feeling overall? Any triggers you noticed?" style="width:100%;border:1px solid var(--border);border-radius:12px;padding:.75rem 1rem;font-size:.875rem;font-family:inherit;resize:vertical;min-height:70px;outline:none;color:var(--text);background:var(--cream);"></textarea>
+        </div>
+      </div>
+
+      <!-- Saved message -->
+      <div id="save-confirm" style="display:none;background:#e8f0e8;border:1px solid #b0d0b0;border-radius:12px;padding:1rem 1.25rem;margin-bottom:1.5rem;color:#3a6b4a;font-size:.9rem;">
+        &#10003; Entry saved! Keep logging daily to spot your patterns.
+      </div>
+
+      <!-- History -->
+      <div style="background:var(--white);border:1px solid var(--border);border-radius:20px;padding:1.75rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:.75rem;">
+          <div style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;">Your history</div>
+          <div style="display:flex;gap:.5rem;">
+            <button onclick="exportCSV()" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.4rem 1rem;font-size:.8rem;font-family:inherit;cursor:pointer;color:var(--muted);">&#128203; Export for GP</button>
+            <button onclick="clearHistory()" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.4rem 1rem;font-size:.8rem;font-family:inherit;cursor:pointer;color:var(--muted);">Clear all</button>
+          </div>
+        </div>
+        <div id="history-list"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.symptom-card { background:var(--cream);border:1.5px solid var(--border);border-radius:14px;padding:1rem;cursor:pointer;transition:border-color .15s,background .15s;user-select:none; }
+.symptom-card:hover { border-color:var(--green); }
+.symptom-card.rated { border-color:var(--green);background:#edf5ee; }
+.symptom-name { font-size:.875rem;font-weight:500;margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem; }
+.rating-dots { display:flex;gap:.35rem; }
+.dot { width:22px;height:22px;border-radius:50%;border:1.5px solid var(--border);background:var(--white);cursor:pointer;transition:background .1s,border-color .1s;flex-shrink:0; }
+.dot.active { border-color:var(--green); }
+.dot.active.d1 { background:#d4f0d4; }
+.dot.active.d2 { background:#a0d8a0; }
+.dot.active.d3 { background:#f0d080; }
+.dot.active.d4 { background:#f0a060; }
+.dot.active.d5 { background:#e06060; }
+.rating-label { font-size:.7rem;color:var(--muted);margin-top:.35rem; }
+.history-entry { border-bottom:1px solid var(--border);padding:.875rem 0;font-size:.875rem; }
+.history-entry:last-child { border-bottom:none; }
+.history-date { font-weight:500;margin-bottom:.4rem;font-size:.8rem;color:var(--muted); }
+.history-symptoms { display:flex;flex-wrap:wrap;gap:.4rem; }
+.history-pill { padding:.2rem .65rem;border-radius:50px;font-size:.75rem;font-weight:500; }
+.pill-1{background:#d4f0d4;color:#2a6a2a;} .pill-2{background:#a0d8a0;color:#1a5a1a;} .pill-3{background:#f0d080;color:#7a5a00;} .pill-4{background:#f0a060;color:#7a3a00;} .pill-5{background:#e06060;color:#6a0000;}
+.no-history { color:var(--muted);font-size:.9rem;text-align:center;padding:2rem 0;font-style:italic; }
+</style>
+
+<script>
+const SYMPTOMS = [
+  {id:'hot_flushes', label:'Hot flushes', icon:'&#128293;'},
+  {id:'mood', label:'Mood', icon:'&#128578;'},
+  {id:'sleep', label:'Sleep quality', icon:'&#127769;'},
+  {id:'brain_fog', label:'Brain fog', icon:'&#129504;'},
+  {id:'energy', label:'Energy levels', icon:'&#9889;'},
+  {id:'night_sweats', label:'Night sweats', icon:'&#128167;'},
+  {id:'anxiety', label:'Anxiety', icon:'&#128155;'}
+];
+const LABELS = ['','Mild','Moderate','Noticeable','Strong','Severe'];
+const COLORS = ['','#2a6a2a','#1a5a1a','#7a5a00','#7a3a00','#6a0000'];
+let ratings = {};
+
+function initTracker() {
+  document.getElementById('tracker-date').textContent = new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const grid = document.getElementById('symptom-grid');
+  grid.innerHTML = '';
+  SYMPTOMS.forEach(s => {
+    const card = document.createElement('div');
+    card.className = 'symptom-card';
+    card.id = 'card-'+s.id;
+    card.innerHTML = `<div class="symptom-name"><span>${s.icon}</span>${s.label}</div>
+      <div class="rating-dots" id="dots-${s.id}">
+        ${[1,2,3,4,5].map(n=>`<div class="dot d${n}" onclick="setRating('${s.id}',${n})" title="${LABELS[n]}"></div>`).join('')}
+      </div>
+      <div class="rating-label" id="label-${s.id}">Tap to rate</div>`;
+    grid.appendChild(card);
+  });
+  renderHistory();
+}
+
+function setRating(id, val) {
+  ratings[id] = val;
+  const dots = document.querySelectorAll(`#dots-${id} .dot`);
+  dots.forEach((d,i) => { d.classList.toggle('active', i < val); });
+  document.getElementById('label-'+id).textContent = LABELS[val];
+  document.getElementById('label-'+id).style.color = COLORS[val];
+  document.getElementById('card-'+id).classList.add('rated');
+}
+
+function saveEntry() {
+  if (Object.keys(ratings).length === 0) {
+    alert('Please rate at least one symptom before saving.');
+    return;
+  }
+  const today = new Date().toISOString().split('T')[0];
+  const history = JSON.parse(localStorage.getItem('bm_history') || '[]');
+  const existing = history.findIndex(e => e.date === today);
+  const entry = { date: today, ratings: {...ratings}, notes: document.getElementById('tracker-notes').value };
+  if (existing >= 0) history[existing] = entry; else history.unshift(entry);
+  localStorage.setItem('bm_history', JSON.stringify(history));
+  ratings = {};
+  SYMPTOMS.forEach(s => {
+    const dots = document.querySelectorAll(`#dots-${s.id} .dot`);
+    dots.forEach(d => d.classList.remove('active'));
+    document.getElementById('label-'+s.id).textContent = 'Tap to rate';
+    document.getElementById('label-'+s.id).style.color = '';
+    document.getElementById('card-'+s.id).classList.remove('rated');
+  });
+  document.getElementById('tracker-notes').value = '';
+  const conf = document.getElementById('save-confirm');
+  conf.style.display = 'block';
+  setTimeout(() => conf.style.display = 'none', 3000);
+  renderHistory();
+}
+
+function renderHistory() {
+  const history = JSON.parse(localStorage.getItem('bm_history') || '[]');
+  const el = document.getElementById('history-list');
+  if (!history.length) { el.innerHTML = '<div class="no-history">No entries yet — start logging today!</div>'; return; }
+  el.innerHTML = history.slice(0,14).map(e => {
+    const d = new Date(e.date);
+    const dateStr = d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+    const pills = Object.entries(e.ratings).map(([id,val]) => {
+      const sym = SYMPTOMS.find(s=>s.id===id);
+      return `<span class="history-pill pill-${val}">${sym?sym.icon+' '+sym.label:id} — ${LABELS[val]}</span>`;
+    }).join('');
+    const notes = e.notes ? `<div style="margin-top:.4rem;font-size:.8rem;color:var(--muted);font-style:italic;">"${e.notes}"</div>` : '';
+    return `<div class="history-entry"><div class="history-date">${dateStr}</div><div class="history-symptoms">${pills}</div>${notes}</div>`;
+  }).join('');
+}
+
+function exportCSV() {
+  const history = JSON.parse(localStorage.getItem('bm_history') || '[]');
+  if (!history.length) { alert('No entries to export yet.'); return; }
+  const headers = ['Date', ...SYMPTOMS.map(s=>s.label), 'Notes'];
+  const rows = history.map(e => [
+    e.date,
+    ...SYMPTOMS.map(s => e.ratings[s.id] ? LABELS[e.ratings[s.id]] : ''),
+    e.notes || ''
+  ]);
+  const csv = [headers, ...rows].map(r => r.map(v=>`"${v}"`).join(',')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,'+encodeURIComponent(csv);
+  a.download = 'bloomin_menopause_symptoms.csv';
+  a.click();
+}
+
+function clearHistory() {
+  if (confirm('Clear all saved entries? This cannot be undone.')) {
+    localStorage.removeItem('bm_history');
+    renderHistory();
+  }
+}
+
+initTracker();
+</script>
+
+<section id="testimonials">
+  <div class="container">
+    <div class="section-label">Real women</div>
+    <h2>What women are saying</h2>
+    <p class="section-sub">Real results. No airbrushing.</p>
+    <div class="testi-grid">
+      <div class="testi"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"Finally an app that gets it. The herb advice is genuinely helpful, the AI coach actually listens, and I love that it's not constantly pushing HRT at me."</blockquote><cite>Karen T., 52, Manchester</cite></div>
+      <div class="testi"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"The AI coach is brilliant — honestly like having a really knowledgeable friend available at 3am when the sweats hit. It's been a lifesaver."</blockquote><cite>Julie M., 49, Bristol</cite></div>
+      <div class="testi"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"Tracking my hot flushes showed me that coffee was a massive trigger. I cut back and noticed a difference within days."</blockquote><cite>Sandra B., 55, Leeds</cite></div>
+      <div class="testi"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote>"I've been taking sage and ashwagandha for six weeks and my sleep is genuinely better. The app made it easy to know what to try and how much to take."</blockquote><cite>Diane W., 51, Edinburgh</cite></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="section-label" style="text-align:center;">Get started today</div>
+    <h2>Start your natural menopause journey</h2>
+    <p class="section-sub" style="margin:0 auto 3rem;">Free to join. No credit card needed. Cancel any time.</p>
+    <div class="pricing-grid">
+      <div class="plan">
+        <div class="plan-name">Bloomin' Basics</div>
+        <div class="plan-price">Free <small>forever</small></div>
+        <ul>
+          <li>Symptom tracker (up to 5 symptoms)</li>
+          <li>Access to the herb library</li>
+          <li>Daily journal</li>
+          <li>Community access</li>
+        </ul>
+        <button onclick="showFreeSignup()" class="btn-secondary" style="width:100%;border:none;cursor:pointer;">Join free</button>
+      </div>
+      <div class="plan featured">
+        <div class="plan-badge">Most popular</div>
+        <div class="plan-name">Bloomin' Brilliant</div>
+        <div class="plan-price">&#163;9.99 <small>/month</small></div>
+        <ul>
+          <li>Everything in free, plus:</li>
+          <li>Full AI menopause coach</li>
+          <li>Unlimited symptom tracking + trend reports</li>
+          <li>GP-ready symptom export</li>
+          <li>Full diet and lifestyle plans</li>
+          <li>Expert Q&amp;A access</li>
+          <li>Ad-free experience</li>
+        </ul>
+        <button onclick="startCheckout()" class="btn-primary" style="width:100%;border:none;cursor:pointer;">Start free trial &#8594;</button>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.85rem;color:var(--muted);margin-top:1.5rem;">Already a member? <a href="#" onclick="showMemberLogin();return false;" style="color:var(--green);">Sign in</a></p>
+  </div>
+</section>
+
+<!-- MEMBER LOGIN MODAL -->
+<div id="member-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--white);border-radius:20px;padding:2rem;max-width:400px;width:90%;position:relative;">
+    <button onclick="closeMemberModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);">&#10005;</button>
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="font-size:2rem;margin-bottom:.5rem;">&#127800;</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;margin-bottom:.25rem;">Members area</div>
+      <div style="font-size:.85rem;color:var(--muted);">Enter your member password to access the AI coach</div>
+    </div>
+    <input type="password" id="member-password" placeholder="Enter your member password" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+    <button onclick="checkMemberAccess()" style="width:100%;background:var(--green);color:white;border:none;border-radius:50px;padding:.8rem 2rem;font-size:.95rem;font-family:inherit;font-weight:500;cursor:pointer;">Access AI coach</button>
+    <div id="login-error" style="display:none;color:var(--rose);font-size:.8rem;text-align:center;margin-top:.75rem;">Incorrect password. Please check your welcome email.</div>
+    <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:1rem;">Not a member yet? <a href="#pricing" onclick="closeMemberModal()" style="color:var(--green);">Join for &#163;9.99/month</a></p>
+  </div>
+</div>
+
+<!-- AI COACH MODAL -->
+<div id="coach-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--white);border-radius:20px;max-width:500px;width:90%;position:relative;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.15);">
+    <div style="background:var(--green);color:white;padding:1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:.75rem;">
+        <div style="width:36px;height:36px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;">&#127800;</div>
+        <div><strong style="display:block;font-size:.9rem;">Bloomin Coach</strong><span style="font-size:.75rem;opacity:.8;">Members only &middot; AI menopause support</span></div>
+      </div>
+      <button onclick="closeCoachModal()" style="background:none;border:none;color:white;font-size:1.25rem;cursor:pointer;opacity:.8;">&#10005;</button>
+    </div>
+    <div id="coach-msgs" style="padding:1.25rem;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:1rem;">
+      <div style="max-width:85%;padding:.75rem 1rem;border-radius:14px;border-bottom-left-radius:4px;font-size:.875rem;line-height:1.5;background:var(--warm);color:var(--text);align-self:flex-start;">Hello! I'm your Bloomin Menopause AI coach &#127807; I'm here to help with natural remedies, herbs, symptoms, and anything else on your mind. What can I help you with today?</div>
+    </div>
+    <div style="padding:0 1.25rem .75rem;display:flex;gap:.5rem;flex-wrap:wrap;">
+      <button onclick="coachQuick('What helps with night sweats naturally?')" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;font-size:.75rem;cursor:pointer;color:var(--muted);font-family:inherit;">Night sweats</button>
+      <button onclick="coachQuick('Which herbs help with mood swings?')" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;font-size:.75rem;cursor:pointer;color:var(--muted);font-family:inherit;">Mood swings</button>
+      <button onclick="coachQuick('How can I sleep better during menopause?')" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;font-size:.75rem;cursor:pointer;color:var(--muted);font-family:inherit;">Better sleep</button>
+      <button onclick="coachQuick('What foods should I avoid during menopause?')" style="background:none;border:1px solid var(--border);border-radius:50px;padding:.3rem .75rem;font-size:.75rem;cursor:pointer;color:var(--muted);font-family:inherit;">Diet tips</button>
+    </div>
+    <div style="border-top:1px solid var(--border);padding:.875rem 1rem;display:flex;gap:.5rem;">
+      <input type="text" id="coach-input" placeholder="Ask your coach anything..." onkeydown="if(event.key==='Enter')coachSend()" style="flex:1;border:1px solid var(--border);border-radius:50px;padding:.55rem 1rem;font-size:.875rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);">
+      <button id="coach-send-btn" onclick="coachSend()" style="background:var(--green);color:white;border:none;border-radius:50px;padding:.55rem 1.1rem;cursor:pointer;font-size:.85rem;font-family:inherit;font-weight:500;">Send</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://js.stripe.com/v3/"></script>
+<script>
+const STRIPE_KEY = 'pk_test_51TV88tRWPtXIsDCZSd9rk8ofIZP0HIks2snkKWA0LUAwOUXb3KSp1QK9Jtz1HNhZbgolpoRqbUEMwLtfIEcsVPdu00w98DXPVi';
+const PRICE_ID = 'price_1TVAWjRWPtXIsDCZFTzZHlMb';
+const MEMBER_PASSWORD = 'bloomin2026';
+const stripe = Stripe(STRIPE_KEY);
+
+function startCheckout() {
+  window.location.href = 'https://buy.stripe.com/test_8x200l6a1aEufDvfcr57W01?success_url=' + encodeURIComponent(window.location.origin + window.location.pathname + '?member=true') + '&cancel_url=' + encodeURIComponent(window.location.href);
+}
+
+function showMemberLogin() {
+  document.getElementById('member-modal').style.display = 'flex';
+}
+function closeMemberModal() {
+  document.getElementById('member-modal').style.display = 'none';
+  document.getElementById('login-error').style.display = 'none';
+  document.getElementById('member-password').value = '';
+}
+function checkMemberAccess() {
+  if (document.getElementById('member-password').value === MEMBER_PASSWORD) {
+    sessionStorage.setItem('bm_member', 'true');
+    closeMemberModal();
+    openCoachModal();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+  }
+}
+function openCoachModal() { document.getElementById('coach-modal').style.display = 'flex'; }
+function closeCoachModal() { document.getElementById('coach-modal').style.display = 'none'; }
+
+window.addEventListener('load', () => {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('member') === 'true') {
+    sessionStorage.setItem('bm_member', 'true');
+    history.replaceState({}, '', window.location.pathname);
+    setTimeout(openCoachModal, 800);
+  }
+});
+
+const COACH_SYS = 'You are the Bloomin Menopause AI Coach — a warm, knowledgeable, and friendly companion for British women going through perimenopause and menopause. You specialise in natural remedies, herbal medicine, diet and lifestyle changes, and symptom management. Your tone is like a really knowledgeable best friend — warm, empathetic, practical, and never preachy. You use British English spelling. Keep responses concise — 3-5 sentences max unless a list is genuinely helpful. Never mention HRT unless the user asks.';
+let coachHistory = [];
+
+function addCoachMsg(text, role) {
+  const wrap = document.getElementById('coach-msgs');
+  const d = document.createElement('div');
+  const isUser = role === 'user';
+  const isThinking = role === 'thinking';
+  d.style.cssText = 'max-width:85%;padding:.75rem 1rem;border-radius:14px;font-size:.875rem;line-height:1.5;align-self:' + (isUser?'flex-end':'flex-start') + ';background:' + (isUser?'var(--green)':isThinking?'transparent':'var(--warm)') + ';color:' + (isUser?'white':isThinking?'var(--muted)':'var(--text)') + ';' + (isUser?'border-bottom-right-radius:4px':'border-bottom-left-radius:4px') + ';' + (isThinking?'font-style:italic':'');
+  if (role === 'thinking') d.id = 'coach-thinking';
+  d.textContent = text;
+  wrap.appendChild(d);
+  wrap.scrollTop = wrap.scrollHeight;
+}
+
+async function coachSend() {
+  const inp = document.getElementById('coach-input');
+  const btn = document.getElementById('coach-send-btn');
+  const text = inp.value.trim();
+  if (!text) return;
+  inp.value = ''; btn.disabled = true;
+  addCoachMsg(text, 'user');
+  coachHistory.push({ role: 'user', content: text });
+  addCoachMsg('Your coach is thinking…', 'thinking');
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': 'YOUR_NEW_API_KEY_HERE', 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, system: COACH_SYS, messages: coachHistory })
+    });
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || "Sorry, I couldn't get a response. Please try again!";
+    document.getElementById('coach-thinking')?.remove();
+    addCoachMsg(reply, 'coach');
+    coachHistory.push({ role: 'assistant', content: reply });
+  } catch(e) {
+    document.getElementById('coach-thinking')?.remove();
+    addCoachMsg('Sorry, something went wrong. Please try again.', 'coach');
+  }
+  btn.disabled = false; inp.focus();
+}
+
+function coachQuick(t) { document.getElementById('coach-input').value = t; coachSend(); }
+</script>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="#" style="display:inline-block;margin-bottom:.5rem;">
+          <svg height="44" viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" style="height:44px;width:auto;">
+            <style>.fwm1{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:600;fill:#f0ebe0}.fwm2{font-family:'Playfair Display',Georgia,serif;font-size:44px;font-weight:600;fill:#8aba92}.fsub{font-family:'DM Sans',sans-serif;font-size:11px;font-weight:300;fill:#706858;letter-spacing:.22em}</style>
+            <g transform="translate(340,95)">
+              <path d="M-6,50 Q0,55 6,50" stroke="#b89a6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M-7,54 Q0,59 7,54" stroke="#b89a6a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <line x1="0" y1="48" x2="0" y2="-68" stroke="#6a9a5a" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="0" cy="-20" r="3.5" fill="none" stroke="#6a9a5a" stroke-width="1.5"/><circle cx="0" cy="-32" r="3.5" fill="none" stroke="#6a9a5a" stroke-width="1.5"/><circle cx="0" cy="-44" r="3.5" fill="none" stroke="#6a9a5a" stroke-width="1.5"/><circle cx="0" cy="-56" r="3" fill="none" stroke="#6a9a5a" stroke-width="1.5"/><circle cx="0" cy="-66" r="2.5" fill="none" stroke="#6a9a5a" stroke-width="1.5"/>
+              <circle cx="0" cy="-20" r="1.5" fill="#6a9a5a"/><circle cx="0" cy="-32" r="1.5" fill="#6a9a5a"/><circle cx="0" cy="-44" r="1.5" fill="#6a9a5a"/><circle cx="0" cy="-56" r="1.2" fill="#6a9a5a"/><circle cx="0" cy="-66" r="1" fill="#6a9a5a"/>
+              <path d="M0,10 C-14,4 -20,-4 -16,-12 C-12,-20 0,-16 0,10" fill="#7aaa72" opacity="0.75"/>
+              <path d="M0,10 C14,4 20,-4 16,-12 C12,-20 0,-16 0,10" fill="#5a8a52" opacity="0.65"/>
+              <path d="M-2,46 C-16,36 -30,20 -38,4" stroke="#6a9a5a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <ellipse cx="-14" cy="34" rx="10" ry="5" fill="#8aaa82" transform="rotate(-40,-14,34)"/>
+              <ellipse cx="-24" cy="20" rx="10" ry="5" fill="#8aaa82" transform="rotate(-50,-24,20)"/>
+              <ellipse cx="-34" cy="8" rx="9" ry="4.5" fill="#8aaa82" transform="rotate(-55,-34,8)"/>
+              <circle cx="-38" cy="4" r="4" fill="none" stroke="#aa8ac2" stroke-width="1.5"/><circle cx="-38" cy="4" r="1.8" fill="#aa8ac2"/>
+              <circle cx="-44" cy="-2" r="3.5" fill="none" stroke="#aa8ac2" stroke-width="1.5"/><circle cx="-44" cy="-2" r="1.5" fill="#aa8ac2"/>
+              <circle cx="-32" cy="-2" r="3.5" fill="none" stroke="#aa8ac2" stroke-width="1.5"/><circle cx="-32" cy="-2" r="1.5" fill="#aa8ac2"/>
+              <path d="M2,46 C16,36 30,20 38,4" stroke="#6a9a5a" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <g transform="translate(16,32) rotate(40)"><path d="M0,0 C-4,-8 -10,-8 -8,-2 C-6,2 0,0 0,0" fill="#7aaa72"/><path d="M0,0 C4,-8 10,-8 8,-2 C6,2 0,0 0,0" fill="#7aaa72"/><path d="M0,0 C-2,-10 2,-10 0,0" fill="#5a8a52"/></g>
+              <g transform="translate(28,18) rotate(45)"><path d="M0,0 C-4,-8 -10,-8 -8,-2 C-6,2 0,0 0,0" fill="#7aaa72"/><path d="M0,0 C4,-8 10,-8 8,-2 C6,2 0,0 0,0" fill="#7aaa72"/><path d="M0,0 C-2,-10 2,-10 0,0" fill="#5a8a52"/></g>
+              <circle cx="38" cy="4" r="10" fill="#f0b8ad" opacity="0.2"/><circle cx="38" cy="4" r="10" fill="none" stroke="#f0b8ad" stroke-width="1.5"/>
+              <line x1="38" y1="-6" x2="38" y2="14" stroke="#f0b8ad" stroke-width="1" opacity="0.5"/><line x1="28" y1="4" x2="48" y2="4" stroke="#f0b8ad" stroke-width="1" opacity="0.5"/><line x1="31" y1="-3" x2="45" y2="11" stroke="#f0b8ad" stroke-width="1" opacity="0.5"/><line x1="31" y1="11" x2="45" y2="-3" stroke="#f0b8ad" stroke-width="1" opacity="0.5"/>
+              <circle cx="38" cy="4" r="4" fill="#f0b8ad" opacity="0.9"/>
+              <path d="M-4,46 C-22,36 -44,22 -54,6" stroke="#6a9a5a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="-30" cy="28" rx="8" ry="4" fill="#7aaa72" opacity="0.65" transform="rotate(-35,-30,28)"/>
+              <ellipse cx="-44" cy="14" rx="7" ry="3.5" fill="#7aaa72" opacity="0.6" transform="rotate(-40,-44,14)"/>
+              <circle cx="-52" cy="6" r="4.5" fill="#e09040"/><circle cx="-58" cy="1" r="4" fill="#c87830"/><circle cx="-46" cy="0" r="3.5" fill="#e09040"/>
+              <path d="M4,46 C22,36 44,22 54,6" stroke="#6a9a5a" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              <ellipse cx="30" cy="28" rx="8" ry="4" fill="#7aaa72" opacity="0.65" transform="rotate(35,30,28)"/>
+              <ellipse cx="44" cy="14" rx="7" ry="3.5" fill="#7aaa72" opacity="0.6" transform="rotate(40,44,14)"/>
+              <path d="M54,6 C50,-4 56,-10 54,6" fill="#e8c840"/><path d="M54,6 C64,2 70,8 54,6" fill="#e8c840"/><path d="M54,6 C58,16 52,22 54,6" fill="#d4b030"/><path d="M54,6 C44,10 38,4 54,6" fill="#d4b030"/>
+              <circle cx="54" cy="6" r="4" fill="#f0d840"/><circle cx="54" cy="6" r="2" fill="#c49020"/>
+            </g>
+            <line x1="190" y1="192" x2="490" y2="192" stroke="#4a4438" stroke-width="0.6"/>
+            <text x="340" y="234" text-anchor="middle" class="fwm1">Bloomin <tspan class="fwm2">Menopause</tspan></text>
+            <text x="340" y="256" text-anchor="middle" font-family="'Playfair Display',Georgia,serif" font-size="13" font-style="italic" fill="#f0b8ad" letter-spacing="0.05em">your natural menopause companion</text>
+            <text x="340" y="278" text-anchor="middle" class="fsub">NATURAL · HERBAL · SUPPORTED</text>
+          </svg>
+        </a>
+        <p style="font-size:.8rem;max-width:240px;">Made with love for women in the UK &#127800;</p>
+      </div>
+      <div class="footer-newsletter">
+        <h4>Get weekly natural menopause tips</h4>
+        <p style="font-size:.8rem;margin-bottom:.75rem;color:rgba(255,255,255,.45);">No spam. Unsubscribe any time.</p>
+        <div class="nl-form">
+          <input type="email" placeholder="Your email address">
+          <button>Send me tips</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a><a href="#">Blog</a><a href="#">Affiliate Disclosure</a>
+    </div>
+    <p class="legal">Bloomin Menopause provides general wellness information and is not a substitute for medical advice. Always consult your GP or a qualified healthcare professional before starting any new supplement or herbal remedy, especially if you are taking medication or have an existing health condition.</p>
+    <p style="font-size:.75rem;color:rgba(255,255,255,.25);margin-top:1rem;">&#169; 2026 Bloomin Menopause. All rights reserved.</p>
+  </div>
+</footer>
+
+
+
+<!-- FREE SIGNUP MODAL -->
+<div id="free-signup-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:var(--white);border-radius:20px;padding:2rem;max-width:420px;width:90%;position:relative;">
+    <button onclick="closeFreeSignup()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--muted);">&#10005;</button>
+    <div id="free-signup-form">
+      <div style="text-align:center;margin-bottom:1.5rem;">
+        <div style="font-size:2rem;margin-bottom:.5rem;">&#127800;</div>
+        <div style="font-family:'Playfair Display',serif;font-size:1.25rem;font-weight:600;margin-bottom:.25rem;">Join Bloomin' Basics free</div>
+        <div style="font-size:.875rem;color:var(--muted);">Create your free account and start tracking today</div>
+      </div>
+      <input type="text" id="free-name" placeholder="Your first name" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+      <input type="email" id="free-email" placeholder="Your email address" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+      <input type="password" id="free-pw" placeholder="Choose a password" style="width:100%;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--cream);color:var(--text);margin-bottom:.75rem;display:block;">
+      <div style="display:flex;align-items:flex-start;gap:.6rem;margin-bottom:1rem;">
+        <input type="checkbox" id="free-newsletter" checked style="margin-top:3px;accent-color:var(--green);cursor:pointer;">
+        <label for="free-newsletter" style="font-size:.8rem;color:var(--muted);cursor:pointer;">Yes, send me weekly natural menopause tips and updates. I can unsubscribe any time.</label>
+      </div>
+      <div id="free-error" style="display:none;color:var(--rose);font-size:.8rem;margin-bottom:.75rem;padding:.5rem 1rem;background:#fdf0ee;border-radius:8px;"></div>
+      <button onclick="submitFreeSignup()" style="width:100%;background:var(--green);color:white;border:none;border-radius:50px;padding:.8rem 2rem;font-size:.95rem;font-family:inherit;font-weight:500;cursor:pointer;transition:background .2s;">Create free account</button>
+      <p style="font-size:.75rem;color:var(--muted);text-align:center;margin-top:.75rem;">Already have an account? <a href="#" onclick="closeFreeSignup();showMemberLogin();" style="color:var(--green);">Sign in</a></p>
+    </div>
+    <div id="free-signup-thanks" style="display:none;text-align:center;padding:1rem 0;">
+      <div style="font-size:2.5rem;margin-bottom:.75rem;">&#127807;</div>
+      <div style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;color:var(--green);margin-bottom:.75rem;">Welcome to Bloomin Menopause!</div>
+      <div style="font-size:.9rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.6;">Your free account is ready. You can now use the symptom tracker, herb library, and daily journal.</div>
+      <button onclick="closeFreeSignup()" style="background:var(--green);color:white;border:none;border-radius:50px;padding:.75rem 2rem;font-size:.95rem;font-family:inherit;font-weight:500;cursor:pointer;">Start exploring &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function showFreeSignup() {
+  document.getElementById('free-signup-modal').style.display = 'flex';
+}
+function closeFreeSignup() {
+  document.getElementById('free-signup-modal').style.display = 'none';
+  document.getElementById('free-error').style.display = 'none';
+  document.getElementById('free-signup-form').style.display = 'block';
+  document.getElementById('free-signup-thanks').style.display = 'none';
+  document.getElementById('free-name').value = '';
+  document.getElementById('free-email').value = '';
+  document.getElementById('free-pw').value = '';
+}
+function submitFreeSignup() {
+  const name = document.getElementById('free-name').value.trim();
+  const email = document.getElementById('free-email').value.trim();
+  const pw = document.getElementById('free-pw').value;
+  const newsletter = document.getElementById('free-newsletter').checked;
+  const errEl = document.getElementById('free-error');
+  errEl.style.display = 'none';
+  if (!name) { errEl.textContent = 'Please enter your first name.'; errEl.style.display = 'block'; return; }
+  if (!email || !email.includes('@')) { errEl.textContent = 'Please enter a valid email address.'; errEl.style.display = 'block'; return; }
+  if (pw.length < 6) { errEl.textContent = 'Please choose a password of at least 6 characters.'; errEl.style.display = 'block'; return; }
+  const members = JSON.parse(localStorage.getItem('bm_free_members') || '[]');
+  if (members.find(m => m.email === email)) { errEl.textContent = 'An account with this email already exists. Try signing in instead.'; errEl.style.display = 'block'; return; }
+  members.push({ name, email, newsletter, joined: new Date().toISOString() });
+  localStorage.setItem('bm_free_members', JSON.stringify(members));
+  sessionStorage.setItem('bm_free_user', JSON.stringify({ name, email }));
+  document.getElementById('free-signup-form').style.display = 'none';
+  document.getElementById('free-signup-thanks').style.display = 'block';
+}
+</script>
+
+</body>
+</html>

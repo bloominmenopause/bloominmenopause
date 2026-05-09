@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diet & Lifestyle — Bloomin Menopause</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#3a6b4a;--green-l:#5a9b6a;--cream:#faf7f2;--warm:#f5ede0;--rose:#d4796a;--rose-l:#f0b8ad;--text:#2a2a2a;--muted:#6b6b6b;--border:#e8e0d5;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:16px}
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green);font-weight:600;text-decoration:none}
+.logo span{color:var(--rose)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:white!important;padding:.5rem 1.25rem;border-radius:50px}
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:.75rem}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h1 em{color:var(--green);font-style:italic}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+h3{font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:600;margin-bottom:.6rem}
+.lead{color:var(--muted);font-size:1.1rem;max-width:620px;margin-bottom:2rem;line-height:1.7}
+.btn-primary{background:var(--green);color:white;padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;transition:background .2s,transform .1s;display:inline-block}
+.btn-primary:hover{background:var(--green-l);transform:translateY(-1px)}
+.btn-secondary{background:var(--white);color:var(--text);padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;border:1px solid var(--border);transition:border-color .2s;display:inline-block}
+.btn-secondary:hover{border-color:var(--green)}
+/* HERO */
+.page-hero{background:linear-gradient(135deg,#e8f0e8 0%,#f5ede0 100%);padding:4rem 2rem;text-align:center}
+.page-hero p{max-width:600px;margin:.75rem auto 2rem;color:var(--muted);font-size:1.05rem}
+/* INTRO STRIP */
+.intro-strip{background:var(--green);color:white;padding:2.5rem 2rem;text-align:center}
+.intro-strip p{max-width:700px;margin:0 auto;font-size:1.05rem;opacity:.9;line-height:1.7}
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.06)}
+.card-icon{font-size:2rem;margin-bottom:1rem;display:block}
+.card p{color:var(--muted);font-size:.9rem;line-height:1.6;margin-top:.5rem}
+/* FOOD TABLES */
+.food-cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2rem}
+@media(max-width:600px){.food-cols{grid-template-columns:1fr}}
+.food-col{border-radius:16px;padding:1.5rem}
+.food-col.good{background:#edf5ee;border:1px solid #b8d8bc}
+.food-col.bad{background:#fdf0ee;border:1px solid #f0c8c0}
+.food-col h3{font-size:1rem;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem}
+.food-col ul{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.food-col ul li{font-size:.875rem;color:var(--text);padding-left:1.4rem;position:relative;line-height:1.5}
+.food-col.good ul li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:700}
+.food-col.bad ul li::before{content:'✗';position:absolute;left:0;color:var(--rose);font-weight:700}
+/* TIPS */
+.tips-list{display:flex;flex-direction:column;gap:1.25rem;margin-top:2rem}
+.tip{display:flex;gap:1.25rem;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;align-items:flex-start}
+.tip-num{min-width:36px;height:36px;background:var(--green);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.9rem;flex-shrink:0}
+.tip-content h4{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;margin-bottom:.35rem}
+.tip-content p{font-size:.875rem;color:var(--muted);line-height:1.6}
+/* EXERCISE */
+.ex-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;margin-top:2rem}
+.ex-card{background:var(--cream);border:1px solid var(--border);border-radius:14px;padding:1.5rem}
+.ex-card h4{font-family:'Playfair Display',serif;font-weight:600;font-size:1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.ex-card p{font-size:.875rem;color:var(--muted);line-height:1.6}
+.ex-tag{display:inline-block;background:rgba(58,107,74,.1);color:var(--green);padding:.2rem .65rem;border-radius:50px;font-size:.72rem;font-weight:500;margin-bottom:.6rem}
+/* STRESS */
+.stress-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:2rem}
+.stress-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;text-align:center}
+.stress-icon{font-size:2rem;margin-bottom:.75rem}
+.stress-card h4{font-family:'Playfair Display',serif;font-weight:600;font-size:.95rem;margin-bottom:.4rem}
+.stress-card p{font-size:.825rem;color:var(--muted);line-height:1.5}
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,#3a6b4a 0%,#5a9b6a 100%);padding:4rem 2rem;text-align:center;color:white}
+.cta-band h2{color:white;margin-bottom:1rem}
+.cta-band p{opacity:.85;max-width:520px;margin:0 auto 2rem;font-size:1.05rem}
+.btn-white{background:white;color:var(--green);padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;transition:opacity .2s;display:inline-block}
+.btn-white:hover{opacity:.9}
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.7);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:white;display:block;margin-bottom:.5rem;text-decoration:none}
+.footer-logo span{color:var(--rose-l)}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;margin-bottom:1rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:white}
+.legal{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.6;max-width:700px}
+@media(max-width:768px){nav ul{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Bloomin <span>Menopause</span></a>
+  <ul>
+    <li><a href="herb-library.html">Herbs</a></li>
+    <li><a href="diet-lifestyle.html">Diet &amp; Lifestyle</a></li>
+    <li><a href="index.html#tracker">Tracker</a></li>
+    <li><a href="index.html#ai-coach">AI Coach</a></li>
+    <li><a href="index.html#pricing" class="nav-cta">Join free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="section-label">Food, movement & wellbeing</div>
+  <h1>Small changes, <em>big difference.</em></h1>
+  <p>You don't need to overhaul your entire life. But a few targeted changes to what you eat, how you move, and how you manage stress can genuinely transform how menopause feels.</p>
+  <a href="index.html#ai-coach" class="btn-primary">Join the AI coach waitlist</a>
+</section>
+
+<!-- INTRO -->
+<div class="intro-strip">
+  <p>What you eat and how you move makes a real difference during menopause. We'll show you which foods support hormone balance naturally, which ones make symptoms worse, and give you simple, practical guidance designed for women at this stage of life.</p>
+</div>
+
+<!-- OVERVIEW CARDS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">What's covered</div>
+    <h2>Your complete guide</h2>
+    <p class="lead">Five areas that make the biggest difference during menopause — all explained simply, without overwhelm.</p>
+    <div class="card-grid">
+      <div class="card"><span class="card-icon">&#129361;</span><h3>Anti-inflammatory eating</h3><p>Learn which foods calm inflammation — a key driver of hot flushes, joint pain, and fatigue — and how to build meals that work for your hormones.</p></div>
+      <div class="card"><span class="card-icon">&#127807;</span><h3>Phytoestrogen-rich foods</h3><p>Plant compounds that gently mimic oestrogen can ease symptoms naturally. Discover which foods are richest in them and how to include them every day.</p></div>
+      <div class="card"><span class="card-icon">&#127939;</span><h3>Strength training</h3><p>After 40, strength training becomes more important than ever — for bone density, metabolism, mood, and managing weight changes during menopause.</p></div>
+      <div class="card"><span class="card-icon">&#129504;</span><h3>Stress management</h3><p>Cortisol and oestrogen are closely linked. When stress rises, symptoms often worsen. Simple breathwork and mindfulness techniques can make a real difference.</p></div>
+      <div class="card"><span class="card-icon">&#127864;</span><h3>Alcohol, caffeine & sugar</h3><p>The honest truth about three of the biggest symptom triggers — and practical ways to reduce them without feeling deprived.</p></div>
+      <div class="card"><span class="card-icon">&#128164;</span><h3>Sleep & recovery</h3><p>Poor sleep makes every symptom worse. Learn evidence-backed strategies for better sleep hygiene specifically during perimenopause and menopause.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOODS -->
+<section style="background:var(--cream);">
+  <div class="container">
+    <div class="section-label">Nutrition</div>
+    <h2>What to eat — and what to avoid</h2>
+    <p class="lead">Food can be one of your most powerful tools during menopause. Here's a practical guide to what helps and what hinders.</p>
+    <div class="food-cols">
+      <div class="food-col good">
+        <h3><span>&#9989;</span> Foods that help</h3>
+        <ul>
+          <li><strong>Flaxseeds</strong> — rich in phytoestrogens and omega-3s, great sprinkled on porridge</li>
+          <li><strong>Soy (edamame, tofu, miso)</strong> — natural source of isoflavones that mimic oestrogen</li>
+          <li><strong>Oily fish</strong> — salmon, mackerel and sardines reduce inflammation and support mood</li>
+          <li><strong>Leafy greens</strong> — spinach, kale and broccoli support bone health and liver detox</li>
+          <li><strong>Berries</strong> — antioxidant-rich, anti-inflammatory, support brain health</li>
+          <li><strong>Wholegrains</strong> — oats, quinoa and brown rice stabilise blood sugar and energy</li>
+          <li><strong>Legumes</strong> — chickpeas and lentils are high in fibre and plant protein</li>
+          <li><strong>Nuts & seeds</strong> — walnuts, almonds and pumpkin seeds for healthy fats and magnesium</li>
+          <li><strong>Calcium-rich foods</strong> — dairy, fortified oat milk and sardines with bones for bone density</li>
+          <li><strong>Fermented foods</strong> — yoghurt, kefir and kimchi to support gut health and mood</li>
+        </ul>
+      </div>
+      <div class="food-col bad">
+        <h3><span>&#10060;</span> Foods that worsen symptoms</h3>
+        <ul>
+          <li><strong>Alcohol</strong> — a major trigger for hot flushes and night sweats, disrupts sleep quality</li>
+          <li><strong>Caffeine</strong> — can worsen anxiety, hot flushes and disrupt sleep, especially after midday</li>
+          <li><strong>Refined sugar</strong> — causes blood sugar spikes and crashes, worsening mood and energy</li>
+          <li><strong>Spicy foods</strong> — a well-known hot flush trigger for many women</li>
+          <li><strong>Processed foods</strong> — high in salt, sugar and inflammatory fats</li>
+          <li><strong>White bread & pasta</strong> — refined carbs that spike blood sugar and insulin</li>
+          <li><strong>Fizzy drinks</strong> — leach calcium from bones and spike blood sugar</li>
+          <li><strong>Fatty red meat</strong> — saturated fats increase inflammation</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANTI-INFLAMMATORY TIPS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">Practical guidance</div>
+    <h2>5 easy eating habits to start today</h2>
+    <p class="lead">You don't need to overhaul your diet overnight. Start with these simple changes and build from there.</p>
+    <div class="tips-list">
+      <div class="tip">
+        <div class="tip-num">1</div>
+        <div class="tip-content">
+          <h4>Add flaxseeds to your breakfast</h4>
+          <p>Just one tablespoon of ground flaxseeds on your porridge or yoghurt gives you a meaningful dose of phytoestrogens and omega-3s. It's one of the easiest changes you can make — and many women notice a difference within a few weeks.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">2</div>
+        <div class="tip-content">
+          <h4>Swap your afternoon coffee for herbal tea</h4>
+          <p>Caffeine after midday is one of the most common sleep disruptors during menopause. Try sage tea (which also helps with sweating), spearmint tea, or a calming chamomile blend instead.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">3</div>
+        <div class="tip-content">
+          <h4>Eat protein at every meal</h4>
+          <p>Protein helps stabilise blood sugar, preserve muscle mass and keep you feeling full. Aim for a palm-sized portion at breakfast, lunch and dinner — eggs, fish, chicken, tofu, lentils or Greek yoghurt all count.</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">4</div>
+        <div class="tip-content">
+          <h4>Go Mediterranean</h4>
+          <p>The Mediterranean diet is the most evidence-backed eating pattern for menopause. Think olive oil, fish, vegetables, pulses, wholegrains, and a little red wine if you enjoy it (though less is better for symptoms).</p>
+        </div>
+      </div>
+      <div class="tip">
+        <div class="tip-num">5</div>
+        <div class="tip-content">
+          <h4>Stay hydrated</h4>
+          <p>Dehydration worsens brain fog, fatigue and headaches — all common during menopause. Aim for 6–8 glasses of water a day. Herbal teas count. A slice of lemon or cucumber makes plain water much easier to drink.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXERCISE -->
+<section style="background:var(--cream);">
+  <div class="container">
+    <div class="section-label">Movement</div>
+    <h2>Exercise for menopause — why it matters more than ever</h2>
+    <p class="lead">After 40, regular movement becomes one of the most powerful things you can do for your health. Here's what works best and why.</p>
+    <div class="ex-grid">
+      <div class="ex-card">
+        <div class="ex-tag">Bones & muscle</div>
+        <h4>&#127939; Strength training</h4>
+        <p>Lifting weights or using resistance bands 2–3 times a week preserves bone density, boosts metabolism, improves posture and helps manage weight changes. Start light and build gradually.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-tag">Mood & heart</div>
+        <h4>&#127755; Walking</h4>
+        <p>A brisk 30-minute walk most days is one of the best things you can do. It lifts mood, supports cardiovascular health, reduces cortisol and is completely free. Even 10 minutes counts.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-tag">Flexibility & calm</div>
+        <h4>&#129496; Yoga & Pilates</h4>
+        <p>Both are excellent for menopause — improving flexibility, core strength and balance while reducing stress and anxiety. Even a 20-minute YouTube session a few times a week makes a difference.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-tag">Hot flush relief</div>
+        <h4>&#127940; Swimming</h4>
+        <p>A brilliant low-impact option that's gentle on joints, great for cardiovascular health, and particularly soothing if hot flushes are a problem. Many women swear by it.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-tag">Energy & sleep</div>
+        <h4>&#128692; Cycling</h4>
+        <p>Easy on the joints, great for cardiovascular fitness and a wonderful way to get outside. Even a short cycle to the shops counts. Many women find it lifts their energy significantly.</p>
+      </div>
+      <div class="ex-card">
+        <div class="ex-tag">Balance & bones</div>
+        <h4>&#129337; Tai Chi</h4>
+        <p>A gentle, flowing practice that improves balance, reduces falls risk (important as bone density changes), calms the nervous system and is suitable for all fitness levels.</p>
+      </div>
+    </div>
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.25rem 1.5rem;margin-top:1.5rem;border-left:3px solid var(--green);">
+      <p style="font-size:.9rem;color:var(--muted);">&#128161; <strong style="color:var(--text);">How much?</strong> Aim for 150 minutes of moderate activity per week — that's just 30 minutes, 5 days a week. Plus 2 strength sessions. Don't worry about doing it all at once — it all adds up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STRESS -->
+<section style="background:var(--white);">
+  <div class="container">
+    <div class="section-label">Mind & stress</div>
+    <h2>Managing stress — your secret weapon</h2>
+    <p class="lead">Menopause and stress are a terrible combination. When cortisol rises, oestrogen drops further, and symptoms intensify. These techniques genuinely help.</p>
+    <div class="stress-grid">
+      <div class="stress-card">
+        <div class="stress-icon">&#127981;</div>
+        <h4>Box breathing</h4>
+        <p>Breathe in for 4 counts, hold for 4, out for 4, hold for 4. Repeat 4 times. Instantly calms the nervous system and can reduce a hot flush in the moment.</p>
+      </div>
+      <div class="stress-card">
+        <div class="stress-icon">&#129488;</div>
+        <h4>Daily journaling</h4>
+        <p>Even 5 minutes writing down how you feel helps process emotions, spot patterns and reduce the mental load of menopause. Our guided journal is built for this.</p>
+      </div>
+      <div class="stress-card">
+        <div class="stress-icon">&#127807;</div>
+        <h4>Adaptogenic herbs</h4>
+        <p>Ashwagandha and maca root help your body regulate its stress response over time. Many women notice calmer days and better sleep within a few weeks.</p>
+      </div>
+      <div class="stress-card">
+        <div class="stress-icon">&#127774;</div>
+        <h4>Morning sunlight</h4>
+        <p>10 minutes of natural light within an hour of waking sets your circadian rhythm, boosts serotonin and improves sleep quality. Simple but remarkably effective.</p>
+      </div>
+      <div class="stress-card">
+        <div class="stress-icon">&#128241;</div>
+        <h4>Digital boundaries</h4>
+        <p>Blue light and social media before bed disrupts sleep and raises cortisol. Try a 9pm phone curfew — even one or two nights a week makes a noticeable difference.</p>
+      </div>
+      <div class="stress-card">
+        <div class="stress-icon">&#128116;</div>
+        <h4>Community & connection</h4>
+        <p>Talking to other women who understand what you're going through reduces isolation and anxiety. Our community is full of women ready to listen and share.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALCOHOL/CAFFEINE/SUGAR HONEST TRUTH -->
+<section style="background:var(--cream);">
+  <div class="container">
+    <div class="section-label">The honest truth</div>
+    <h2>Alcohol, caffeine and sugar</h2>
+    <p class="lead">These three are the most common symptom triggers for menopausal women — and the hardest to give up. Here's what the evidence actually says.</p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-icon">&#127863;</span>
+        <h3>Alcohol</h3>
+        <p>Even one or two glasses of wine can trigger hot flushes, disrupt sleep and worsen anxiety the next day. Alcohol also depletes magnesium and B vitamins — both important for mood and sleep. You don't have to quit entirely, but reducing to 2–3 drinks a week often makes a significant difference. Tracking your symptoms alongside your alcohol intake (using the tracker) helps you see the connection clearly.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#9749;</span>
+        <h3>Caffeine</h3>
+        <p>Coffee and strong tea can worsen hot flushes, increase anxiety and disturb sleep — especially in the afternoon. If you're struggling with any of these, try cutting back gradually rather than going cold turkey (to avoid headaches). Swap afternoon coffees for herbal teas. Many women find that reducing to one or two morning coffees makes a noticeable improvement within a week or two.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">&#127852;</span>
+        <h3>Sugar</h3>
+        <p>Blood sugar swings worsen mood, energy crashes, brain fog and weight gain during menopause. The goal isn't to cut sugar completely — it's to reduce the spikes. Eat protein with every meal, choose wholegrains over refined carbs, and try not to eat sweet things on an empty stomach. Small swaps (dark chocolate instead of milk, fruit instead of biscuits) add up significantly over time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Ready to feel the difference?</h2>
+  <p>Join Bloomin Menopause free and get your personalised diet and lifestyle plan — plus herb guidance, symptom tracking and community support.</p>
+  <a href="index.html#pricing" class="btn-white">Join free &#8594;</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="footer-logo">Bloomin <span>Menopause</span></a>
+        <p style="font-size:.8rem;max-width:240px;">Made with love for women in the UK &#127800;</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a><a href="index.html">Home</a><a href="#">Blog</a>
+    </div>
+    <p class="legal">Bloomin Menopause provides general wellness information and is not a substitute for medical advice. Always consult your GP or a qualified healthcare professional before starting any new supplement, herbal remedy or exercise programme, especially if you are taking medication or have an existing health condition.</p>
+    <p style="font-size:.75rem;color:rgba(255,255,255,.25);margin-top:1rem;">&#169; 2026 Bloomin Menopause. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>

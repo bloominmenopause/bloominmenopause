@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herb Library — Bloomin Menopause</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--green:#3a6b4a;--green-l:#5a9b6a;--cream:#faf7f2;--warm:#f5ede0;--rose:#d4796a;--rose-l:#f0b8ad;--text:#2a2a2a;--muted:#6b6b6b;--border:#e8e0d5;--white:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.7;font-size:16px}
+nav{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--green);font-weight:600;text-decoration:none}
+.logo span{color:var(--rose)}
+nav ul{list-style:none;display:flex;gap:2rem}
+nav ul a{text-decoration:none;color:var(--muted);font-size:.9rem;font-weight:500;transition:color .2s}
+nav ul a:hover{color:var(--green)}
+.nav-cta{background:var(--green)!important;color:white!important;padding:.5rem 1.25rem;border-radius:50px}
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.section-label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:.75rem}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.2;margin-bottom:1rem}
+h1{font-size:clamp(2.2rem,5vw,3.5rem)}
+h1 em{color:var(--green);font-style:italic}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:600;margin-bottom:.4rem}
+.lead{color:var(--muted);font-size:1.05rem;max-width:620px;margin-bottom:2rem;line-height:1.7}
+.btn-primary{background:var(--green);color:white;padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;transition:background .2s,transform .1s;display:inline-block;border:none;cursor:pointer}
+.btn-primary:hover{background:var(--green-l);transform:translateY(-1px)}
+/* HERO */
+.page-hero{background:linear-gradient(135deg,#e8f0e8 0%,#f5ede0 100%);padding:4rem 2rem;text-align:center}
+.page-hero p{max-width:600px;margin:.75rem auto 2rem;color:var(--muted);font-size:1.05rem}
+/* FILTER BAR */
+.filter-bar{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;position:sticky;top:65px;z-index:90;}
+.filter-inner{max-width:1100px;margin:0 auto;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;}
+.filter-label{font-size:.8rem;color:var(--muted);font-weight:500;margin-right:.25rem;}
+.filter-btn{background:none;border:1px solid var(--border);border-radius:50px;padding:.35rem .9rem;font-size:.8rem;cursor:pointer;color:var(--muted);font-family:inherit;transition:all .15s;}
+.filter-btn:hover,.filter-btn.active{background:var(--green);border-color:var(--green);color:white;}
+/* SEARCH */
+.search-wrap{display:flex;gap:.75rem;margin-bottom:2.5rem;max-width:480px;}
+.search-wrap input{flex:1;border:1px solid var(--border);border-radius:50px;padding:.65rem 1.1rem;font-size:.9rem;font-family:inherit;outline:none;background:var(--white);color:var(--text);}
+.search-wrap input:focus{border-color:var(--green);}
+/* HERB CARDS */
+.herbs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;}
+.herb-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;transition:transform .2s,box-shadow .2s;}
+.herb-card:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(0,0,0,.07);}
+.herb-card-header{padding:1.5rem 1.5rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:1rem;}
+.herb-emoji{font-size:2.2rem;flex-shrink:0;}
+.herb-title h3{margin-bottom:.2rem;}
+.herb-tagline{font-size:.78rem;color:var(--green);font-weight:500;text-transform:uppercase;letter-spacing:.05em;}
+.herb-card-body{padding:1.25rem 1.5rem;}
+.herb-card-body p{font-size:.875rem;color:var(--muted);line-height:1.65;margin-bottom:1rem;}
+.herb-meta{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-top:.75rem;}
+.herb-meta-item{background:var(--cream);border-radius:10px;padding:.6rem .85rem;}
+.herb-meta-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-bottom:.2rem;}
+.herb-meta-value{font-size:.82rem;color:var(--text);font-weight:500;}
+.symptom-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+.symptom-tag{background:rgba(58,107,74,.08);color:var(--green);border:1px solid rgba(58,107,74,.15);padding:.2rem .65rem;border-radius:50px;font-size:.74rem;font-weight:500;}
+.safety-note{margin-top:1rem;padding:.65rem .85rem;background:#fdf8f0;border:1px solid #f0dfc0;border-radius:10px;font-size:.78rem;color:#7a5a20;line-height:1.5;}
+.safety-note strong{color:#5a3a00;}
+/* INTRO STRIP */
+.intro-strip{background:var(--green);color:white;padding:2.5rem 2rem;text-align:center}
+.intro-strip p{max-width:700px;margin:0 auto;font-size:1.05rem;opacity:.9;line-height:1.7}
+/* CTA BAND */
+.cta-band{background:linear-gradient(135deg,#3a6b4a 0%,#5a9b6a 100%);padding:4rem 2rem;text-align:center;color:white}
+.cta-band h2{color:white;margin-bottom:1rem}
+.cta-band p{opacity:.85;max-width:520px;margin:0 auto 2rem;font-size:1.05rem}
+.btn-white{background:white;color:var(--green);padding:.875rem 2rem;border-radius:50px;text-decoration:none;font-weight:500;font-size:1rem;transition:opacity .2s;display:inline-block}
+.btn-white:hover{opacity:.9}
+/* FOOTER */
+footer{background:var(--text);color:rgba(255,255,255,.7);padding:3rem 2rem 2rem}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.1)}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:white;display:block;margin-bottom:.5rem;text-decoration:none}
+.footer-logo span{color:var(--rose-l)}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem;margin-bottom:1rem}
+.footer-links a{color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:white}
+.legal{font-size:.75rem;color:rgba(255,255,255,.35);line-height:1.6;max-width:700px}
+.hidden{display:none!important;}
+@media(max-width:768px){nav ul{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Bloomin <span>Menopause</span></a>
+  <ul>
+    <li><a href="herb-library.html" style="color:var(--green);">Herbs</a></li>
+    <li><a href="index.html#tracker">Tracker</a></li>
+    <li><a href="index.html#ai-coach">AI Coach</a></li>
+    <li><a href="index.html#testimonials">Stories</a></li>
+    <li><a href="index.html#pricing" class="nav-cta">Join free</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="section-label">Nature's pharmacy</div>
+  <h1>The herb library for <em>menopause.</em></h1>
+  <p>Herbs have supported women through menopause for centuries. Browse our library to find what helps, how much to take, and whether it's safe alongside your medication.</p>
+  <a href="index.html#ai-coach" class="btn-primary">Join the AI coach waitlist</a>
+</section>
+
+<!-- INTRO STRIP -->
+<div class="intro-strip">
+  <p>No overwhelming science — just clear, simple guidance on the most effective natural remedies for menopause symptoms. Always consult your GP before starting any new supplement, especially if you take medication.</p>
+</div>
+
+<!-- FILTER + HERBS -->
+<section style="background:var(--cream);">
+  <div class="container">
+
+    <div class="search-wrap">
+      <input type="text" id="herb-search" placeholder="&#128269; Search herbs..." oninput="filterHerbs()">
+    </div>
+
+    <div style="margin-bottom:2rem;">
+      <span class="filter-label">Filter by symptom:</span>
+      <div style="display:inline-flex;gap:.5rem;flex-wrap:wrap;">
+        <button class="filter-btn active" onclick="setFilter('all',this)">All herbs</button>
+        <button class="filter-btn" onclick="setFilter('hot-flushes',this)">Hot flushes</button>
+        <button class="filter-btn" onclick="setFilter('sleep',this)">Sleep</button>
+        <button class="filter-btn" onclick="setFilter('mood',this)">Mood</button>
+        <button class="filter-btn" onclick="setFilter('energy',this)">Energy</button>
+        <button class="filter-btn" onclick="setFilter('sweating',this)">Night sweats</button>
+        <button class="filter-btn" onclick="setFilter('hormones',this)">Hormonal balance</button>
+        <button class="filter-btn" onclick="setFilter('skin',this)">Skin</button>
+        <button class="filter-btn" onclick="setFilter('libido',this)">Libido</button>
+      </div>
+    </div>
+
+    <div class="herbs-grid" id="herbs-grid">
+
+      <!-- BLACK COHOSH -->
+      <div class="herb-card" data-symptoms="hot-flushes sweating hormones mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#11044;</div>
+          <div class="herb-title">
+            <h3>Black Cohosh</h3>
+            <div class="herb-tagline">The go-to herb for hot flushes</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>One of the most well-researched herbs for menopause, black cohosh has been shown in multiple clinical trials to reduce the frequency and severity of hot flushes and night sweats. It works best taken consistently over several weeks rather than just when symptoms flare.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Night sweats</span>
+            <span class="symptom-tag">Mood swings</span>
+            <span class="symptom-tag">Hormonal balance</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">20–40mg extract daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–8 weeks consistent use</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Tablet, capsule, tincture</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Strong clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Not recommended if you have a history of hormone-sensitive conditions (e.g. breast cancer). Avoid in pregnancy. Consult your GP if taking blood pressure medication.</div>
+        </div>
+      </div>
+
+      <!-- RED CLOVER -->
+      <div class="herb-card" data-symptoms="hot-flushes hormones mood sweating">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127802;</div>
+          <div class="herb-title">
+            <h3>Red Clover</h3>
+            <div class="herb-tagline">Natural hormonal balance</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Rich in isoflavones — plant compounds that gently mimic oestrogen — red clover can help ease symptoms linked to falling hormone levels, including hot flushes, mood swings and bone health concerns. It's particularly popular as a gentler alternative to stronger phytoestrogens.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Hormonal balance</span>
+            <span class="symptom-tag">Bone health</span>
+            <span class="symptom-tag">Mood swings</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">40–160mg isoflavones daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–12 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, tablet, tea</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Good clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> As a phytoestrogen, caution is advised if you have hormone-sensitive conditions. Check with your GP if on blood thinners or hormone therapy.</div>
+        </div>
+      </div>
+
+      <!-- SAGE -->
+      <div class="herb-card" data-symptoms="sweating hot-flushes">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127793;</div>
+          <div class="herb-title">
+            <h3>Sage</h3>
+            <div class="herb-tagline">Nature's answer to sweating</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Sage has a long tradition of use for excessive sweating and hot flushes, and modern research backs this up. A daily cup of sage tea or a quality sage supplement can make a noticeable difference within just a few weeks. It works partly by reducing the activity of sweat glands and having a mild oestrogenic effect.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Night sweats</span>
+            <span class="symptom-tag">Excessive sweating</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">1–3 cups tea daily or 300mg capsule</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">2–4 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Tea, capsule, tincture</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Good clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Generally very safe. Avoid large medicinal doses in pregnancy or if you have epilepsy. Culinary amounts in cooking are fine for everyone.</div>
+        </div>
+      </div>
+
+      <!-- ASHWAGANDHA -->
+      <div class="herb-card" data-symptoms="sleep mood energy">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127807;</div>
+          <div class="herb-title">
+            <h3>Ashwagandha</h3>
+            <div class="herb-tagline">Calm your stress, improve your sleep</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Ashwagandha is a powerful adaptogen — it helps your body handle stress more effectively, leading to better sleep, steadier mood, and more energy through the day. Menopause and stress are a terrible combination, and ashwagandha directly addresses the cortisol-oestrogen connection that makes symptoms worse.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Stress & anxiety</span>
+            <span class="symptom-tag">Sleep quality</span>
+            <span class="symptom-tag">Mood</span>
+            <span class="symptom-tag">Energy</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">300–600mg extract daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–8 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, powder, tablet</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Strong clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Avoid in pregnancy or if you have thyroid conditions or autoimmune disease without GP guidance. May interact with thyroid and immunosuppressant medications.</div>
+        </div>
+      </div>
+
+      <!-- MACA ROOT -->
+      <div class="herb-card" data-symptoms="energy mood libido hormones">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#129388;</div>
+          <div class="herb-title">
+            <h3>Maca Root</h3>
+            <div class="herb-tagline">Energy, mood and libido support</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Maca is a Peruvian root vegetable and a genuine powerhouse that many women find helps with fatigue, low mood, and reduced libido during menopause. Unlike phytoestrogens, it doesn't contain hormones itself but helps the body regulate its own hormonal balance through the endocrine system.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Energy & fatigue</span>
+            <span class="symptom-tag">Low mood</span>
+            <span class="symptom-tag">Libido</span>
+            <span class="symptom-tag">Hormonal balance</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">1.5–3g daily (powder or capsule)</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">6–12 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Powder, capsule, tablet</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#9733; Moderate evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Generally well tolerated as a food supplement. If you have thyroid issues, use gelatinised maca rather than raw. Start with a lower dose to assess tolerance.</div>
+        </div>
+      </div>
+
+      <!-- EVENING PRIMROSE OIL -->
+      <div class="herb-card" data-symptoms="skin hot-flushes mood sweating">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127804;</div>
+          <div class="herb-title">
+            <h3>Evening Primrose Oil</h3>
+            <div class="herb-tagline">For skin, mood and hot flushes</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Rich in gamma-linolenic acid (GLA), evening primrose oil is popular for tackling dry skin, mood fluctuations, and hot flushes. It's gentle enough to take daily and pairs well with other natural remedies. Many women find it particularly helpful for the skin and hair changes that come with menopause.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Dry skin</span>
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Mood fluctuations</span>
+            <span class="symptom-tag">Hair & nails</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">500–1000mg daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–8 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, oil</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#9733; Moderate evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Generally very safe. Avoid if you have a bleeding disorder or are on blood thinners. May lower the seizure threshold — check with GP if you have epilepsy.</div>
+        </div>
+      </div>
+
+      <!-- VALERIAN -->
+      <div class="herb-card" data-symptoms="sleep mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#128144;</div>
+          <div class="herb-title">
+            <h3>Valerian Root</h3>
+            <div class="herb-tagline">The natural sleep aid</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Valerian has been used as a sleep remedy for centuries and remains one of the most popular natural sleep aids today. It works by increasing GABA levels in the brain — the same calming neurotransmitter targeted by some prescription sleep medications, but much more gently.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Sleep quality</span>
+            <span class="symptom-tag">Anxiety</span>
+            <span class="symptom-tag">Restlessness</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">300–600mg 30–60 mins before bed</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">2–4 weeks regular use</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, tablet, tincture, tea</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#9733; Moderate evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> May cause drowsiness — don't drive after taking. Avoid combining with alcohol or sedative medications. Not suitable for use in pregnancy.</div>
+        </div>
+      </div>
+
+      <!-- ST JOHN'S WORT -->
+      <div class="herb-card" data-symptoms="mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127819;</div>
+          <div class="herb-title">
+            <h3>St John's Wort</h3>
+            <div class="herb-tagline">Lift your mood naturally</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>One of the most well-studied herbal remedies for low mood and mild depression, St John's Wort has good evidence behind it. It's particularly relevant during menopause when hormonal fluctuations can cause persistent low mood or emotional instability that doesn't quite feel like "yourself".</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Low mood</span>
+            <span class="symptom-tag">Mild depression</span>
+            <span class="symptom-tag">Anxiety</span>
+            <span class="symptom-tag">Emotional wellbeing</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">300mg (0.3% hypericin) 3x daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–6 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Tablet, capsule, tincture</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Strong clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Important — St John's Wort interacts with many medications including the contraceptive pill, antidepressants, blood thinners and some heart medications. Always check with your GP first.</div>
+        </div>
+      </div>
+
+      <!-- GINKGO BILOBA -->
+      <div class="herb-card" data-symptoms="mood energy">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127838;</div>
+          <div class="herb-title">
+            <h3>Ginkgo Biloba</h3>
+            <div class="herb-tagline">Clear the brain fog</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Ginkgo biloba improves blood flow to the brain and has shown promise for the brain fog, poor concentration and memory lapses that many women experience during menopause. Often called "menopausal brain fog", these cognitive changes are real — and ginkgo can help take the edge off.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Brain fog</span>
+            <span class="symptom-tag">Concentration</span>
+            <span class="symptom-tag">Memory</span>
+            <span class="symptom-tag">Energy</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">120–240mg extract daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">6–12 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, tablet, tincture</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#9733; Moderate evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Avoid if taking blood-thinning medications. May interact with aspirin and some antidepressants. Stop 2 weeks before any surgery.</div>
+        </div>
+      </div>
+
+      <!-- LAVENDER -->
+      <div class="herb-card" data-symptoms="sleep mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#128144;</div>
+          <div class="herb-title">
+            <h3>Lavender</h3>
+            <div class="herb-tagline">Calm, sleep and anxiety relief</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Lavender is one of the most versatile herbs for menopause — calming anxiety, improving sleep quality, and even helping to reduce the frequency of hot flushes when used consistently. Available as an oral supplement (Silexan), essential oil, or simply as lavender tea before bed.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Anxiety</span>
+            <span class="symptom-tag">Sleep quality</span>
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Stress</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">80mg oral capsule (Silexan) or aromatherapy</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">2–6 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, essential oil, tea</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Good clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Oral lavender supplements may cause mild nausea or headache initially. Essential oil should not be taken internally. Generally considered very safe.</div>
+        </div>
+      </div>
+
+      <!-- DONG QUAI -->
+      <div class="herb-card" data-symptoms="hormones hot-flushes mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127792;</div>
+          <div class="herb-title">
+            <h3>Dong Quai</h3>
+            <div class="herb-tagline">Traditional women's tonic</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Known as the "female ginseng" in Traditional Chinese Medicine, dong quai has been used for thousands of years to support women's hormonal health. It's thought to have mild phytoestrogenic properties and is often combined with other herbs for a more comprehensive approach to menopause.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Hormonal balance</span>
+            <span class="symptom-tag">Hot flushes</span>
+            <span class="symptom-tag">Mood</span>
+            <span class="symptom-tag">Circulation</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">1–4g daily or as directed</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">4–8 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, tincture, tea</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#128218; Traditional use</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Avoid if taking blood thinners (including aspirin). Can increase photosensitivity. Not for use in pregnancy. Check with GP if on any medication.</div>
+        </div>
+      </div>
+
+      <!-- RHODIOLA -->
+      <div class="herb-card" data-symptoms="energy mood">
+        <div class="herb-card-header">
+          <div class="herb-emoji">&#127826;</div>
+          <div class="herb-title">
+            <h3>Rhodiola Rosea</h3>
+            <div class="herb-tagline">Beat fatigue and burnout</div>
+          </div>
+        </div>
+        <div class="herb-card-body">
+          <p>Rhodiola is a powerful adaptogen particularly useful for the exhaustion and burnout that many women experience during menopause — especially those juggling work, family, and the physical demands of the transition. It improves mental stamina, reduces fatigue and supports resilience under stress.</p>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Fatigue</span>
+            <span class="symptom-tag">Mental stamina</span>
+            <span class="symptom-tag">Stress</span>
+            <span class="symptom-tag">Mood</span>
+          </div>
+          <div class="herb-meta">
+            <div class="herb-meta-item"><div class="herb-meta-label">Typical dose</div><div class="herb-meta-value">200–400mg extract daily</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">When to expect results</div><div class="herb-meta-value">2–4 weeks</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Form</div><div class="herb-meta-value">Capsule, tablet, tincture</div></div>
+            <div class="herb-meta-item"><div class="herb-meta-label">Evidence level</div><div class="herb-meta-value">&#11088; Good clinical evidence</div></div>
+          </div>
+          <div class="safety-note"><strong>Safety note:</strong> Take in the morning as it can be stimulating and may disrupt sleep if taken late in the day. Avoid if you have bipolar disorder. Generally well tolerated.</div>
+        </div>
+      </div>
+
+    </div><!-- end herbs-grid -->
+
+    <div id="no-results" class="hidden" style="text-align:center;padding:3rem;color:var(--muted);font-style:italic;">No herbs found matching your search. Try a different term or filter.</div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band">
+  <h2>Not sure which herbs are right for you?</h2>
+  <p>Your symptoms are unique. Our AI coach can look at your personal symptom patterns and recommend the herbs most likely to help you specifically.</p>
+  <a href="index.html#ai-coach" class="btn-white">Join the AI coach waitlist &#8594;</a>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="footer-logo">Bloomin <span>Menopause</span></a>
+        <p style="font-size:.8rem;max-width:240px;">Made with love for women in the UK &#127800;</p>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#">About Us</a><a href="#">Contact</a><a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a><a href="index.html">Home</a><a href="diet-lifestyle.html">Diet &amp; Lifestyle</a>
+    </div>
+    <p class="legal">Bloomin Menopause provides general wellness information and is not a substitute for medical advice. Always consult your GP or a qualified healthcare professional before starting any new supplement or herbal remedy, especially if you are taking medication or have an existing health condition.</p>
+    <p style="font-size:.75rem;color:rgba(255,255,255,.25);margin-top:1rem;">&#169; 2026 Bloomin Menopause. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+let activeFilter = 'all';
+
+function setFilter(filter, btn) {
+  activeFilter = filter;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  filterHerbs();
+}
+
+function filterHerbs() {
+  const search = document.getElementById('herb-search').value.toLowerCase();
+  const cards = document.querySelectorAll('.herb-card');
+  let visible = 0;
+  cards.forEach(card => {
+    const symptoms = card.dataset.symptoms || '';
+    const text = card.innerText.toLowerCase();
+    const matchesFilter = activeFilter === 'all' || symptoms.includes(activeFilter);
+    const matchesSearch = !search || text.includes(search);
+    if (matchesFilter && matchesSearch) {
+      card.classList.remove('hidden');
+      visible++;
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+  document.getElementById('no-results').classList.toggle('hidden', visible > 0);
+}
+</script>
+
+</body>
+</html>
